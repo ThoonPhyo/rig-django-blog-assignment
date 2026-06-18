@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{title}}</title>
+
+    <!-- bootstrap cdn -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+  </head>
+  <body class="bg-light">
+    <div class="container py-4">
+      <!-- Header -->
+      <header
+        class="d-flex flex-wrap justify-content-center justify-content-md-between align-items-center py-3 mb-5 border-bottom border-light-subtle bg-white rounded-3 px-4 shadow-sm sticky-top top-0"
+      >
+        <a
+          href="/"
+          class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-dark text-decoration-none"
+        >
+          <span class="fs-4 fw-bold text-primary">{{ title }}</span>
+        </a>
+
+        <ul class="nav nav-pills align-items-center">
+          <li class="nav-item">
+            <a
+              href="/"
+              class="nav-link active bg-primary shadow-sm rounded-3 fw-semibold px-4"
+              aria-current="page"
+              >Home</a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="/pricing/" class="nav-link text-secondary fw-medium px-3"
+              >Pricing</a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="/about/" class="nav-link text-secondary fw-medium px-3"
+              >About</a
+            >
+          </li>
+
+          <li class="nav-item ms-2">
+            <a
+              href="{% url 'createblog' %}"
+              class="btn btn-success shadow-sm rounded-3 fw-semibold px-3 d-flex align-items-center"
+            >
+              <i class="bi bi-plus-square me-2"></i>Create Blog
+            </a>
+          </li>
+        </ul>
+      </header>
+
+      <main
+        class="p-5 mb-5 rounded-4 shadow text-white"
+        style="background: linear-gradient(135deg, #0d6efd, #0a58ca) !important"
+      >
+        <div class="row align-items-center py-4 g-5">
+          <div class="col-lg-6 text-center text-lg-start">
+            <span
+              class="badge bg-white text-primary px-3 py-2 rounded-pill fw-bold text-uppercase tracking-wider mb-3"
+            >
+              Welcome Page
+            </span>
+            <h1 class="display-4 fw-extrabold tracking-tight mb-3">
+              Run everything in one place.
+            </h1>
+            <p class="fs-5 text-white-50 mb-0">
+              Welcome to our main application hub. This is the central workspace
+              designed to manage all your dynamic workflows and projects.
+            </p>
+          </div>
+
+          <div class="col-lg-6">
+            <div
+              class="p-4 bg-white bg-opacity-10 border border-white border-opacity-25 rounded-4 shadow-sm text-center"
+            >
+              <div class="display-4 mb-2">🏠</div>
+              <h4 class="fw-bold mb-1">Available Categories</h4>
+              <p class="text-warning fw-medium small mb-3">
+                Loaded dynamically from database
+              </p>
+
+              <ol class="list-group list-group-numbered text-white">
+                {% for data in datas %}
+                <li
+                  class="list-group-item text-start text-white border-white border-opacity-10 py-2"
+                  style="background-color: rgba(255, 255, 255, 0.1)"
+                >
+                  <a
+                    href="/filterblog/?cid={{data.id}}"
+                    class="text-white"
+                    style="text-decoration: none"
+                    >{{ data.category_name }}</a
+                  >
+                </li>
+                {% empty %}
+                <li
+                  class="list-group-item text-center text-white-50 small bg-transparent border-0"
+                >
+                  No categories created yet.
+                </li>
+                {% endfor %}
+              </ol>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Blog Posts Nav bar -->
+      <div class="container px-0 py-3">
+        <nav
+          class="navbar navbar-expand-lg bg-dark rounded-3 shadow-sm"
+          style="
+            background: linear-gradient(135deg, #0d6efd, #0a58ca) !important;
+          "
+          aria-label="Blog navigation"
+        >
+          <div class="container-fluid">
+            <button
+              class="navbar-toggler border-white text-white"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarsExample09"
+              aria-controls="navbarsExample09"
+              aria-expanded="false"
+              aria-label="Toggle navigation"
+            >
+              <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarsExample09">
+              <ul class="navbar-nav me-auto mb-2 mb-lg-0 align-items-center">
+                <li class="nav-item m-1">
+                  <a
+                    class="btn btn-sm fw-semibold px-3 rounded-pill shadow-sm {% if current_cid == 'all' %}btn-primary text-white{% else %}btn-light text-dark{% endif %}"
+                    href="/"
+                  >
+                    All
+                  </a>
+                </li>
+
+                {% for data in datas %}
+                <li class="nav-item m-1">
+                  <a
+                    href="/filterblog/?cid={{data.id}}"
+                    class="btn btn-sm px-3 rounded-pill {% if current_cid == data.id|stringformat:'s' %}btn-primary text-white shadow-sm{% else %}btn-outline-light text-white{% endif %}"
+                  >
+                    {{ data.category_name }}
+                  </a>
+                </li>
+                {% endfor %}
+              </ul>
+
+              <form role="search">
+                <input
+                  class="form-control rounded-pill border-0 px-3"
+                  type="search"
+                  placeholder="Search posts..."
+                  aria-label="Search"
+                />
+              </form>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Blog Posts -->
+      <section class="mb-5">
+        <h3 class="fw-bold text-dark mb-4 d-flex align-items-center">
+          <span class="badge bg-primary me-2">&nbsp;</span> Latest Blog Posts
+        </h3>
+
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+          {% for data in blogs %}
+          <div class="col">
+            <div
+              class="card h-100 shadow-sm border-0 bg-white rounded-3 overflow-hidden transition-element"
+            >
+              <div class="card-body p-4 text-start">
+                <div
+                  class="d-flex justify-content-between align-items-center mb-3"
+                >
+                  <span
+                    class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-1.5 font-monospace small"
+                  >
+                    {{ data.category.category_name }}
+                  </span>
+                  <small class="text-muted fw-medium"
+                    >{{ data.created_date|date:"M d, Y" }}</small
+                  >
+                </div>
+
+                <h5 class="card-title fw-bold text-dark mb-2 lh-base">
+                  {{ data.title }}
+                </h5>
+
+                <p class="card-text text-secondary small mb-0 lh-lg">
+                  {{ data.post_body|truncatechars:150 }}
+                </p>
+              </div>
+
+              <div class="card-footer bg-light border-0 p-4 pt-0">
+                <a
+                  href="/detail/{{data.id}}/"
+                  class="btn btn-outline-primary btn-sm w-100 py-2 rounded-2 fw-semibold"
+                >
+                  Read Post Details
+                </a>
+              </div>
+            </div>
+          </div>
+          {% empty %}
+          <div class="col-12 w-100 text-center py-5">
+            <div class="text-muted py-4">
+              <p class="fs-4 mb-1">No blog posts found</p>
+              <p class="small text-secondary">
+                Get started by creating a new category and publishing a blog
+                entry!
+              </p>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+    </div>
+
+    <!-- bootstrap js cdn -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>

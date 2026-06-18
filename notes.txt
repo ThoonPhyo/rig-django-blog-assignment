@@ -1,0 +1,6 @@
+mysite - is project foler
+mytask - is an app under mysite to be clear seeing
+urls.py - is controller file to handle route link on browser
+views.py - is for functions
+models.py - is for database connections
+to build table in database - have to migrate (save data before create - makemigrate)- python manage.py migrate or makemigrations
