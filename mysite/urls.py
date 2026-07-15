@@ -37,4 +37,9 @@ urlpatterns = [
     path('detail/<int:blogid>/', views.detail_blog, name='detialblog'),
     # editblog
     path('edit/<int:blogid>/', views.edit_blog, name='editblog'),
+
+    # day 6 [authentication]
+    path('register/', views.register, name='register'),
+    path('login/', views.login_view, name='login'),
+    path('logout/', views.logout, name='logout')
 ]

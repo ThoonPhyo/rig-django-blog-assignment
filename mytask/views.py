@@ -1,6 +1,8 @@
 from django.shortcuts import render, redirect #redirect is for go directly
 from django.http import HttpResponse
 from .models import * # * for all 
+from .forms import RegisterForm # this is for register form (django form)
+from django.contrib.auth import authenticate, login, logout
 
 # Create your views here.
 
@@ -115,3 +117,53 @@ def edit_blog(request, blogid):
     }
     return render(request, 'editblog.html',context)
         
+
+# Day 6 >>>>>>>>>>> [authentication] with django forms <<<<<<<<<<<<<
+
+
+# register
+def register(request):
+    form = RegisterForm() # RegisterFrom() is from forms.py and it is a class for register form
+    if request.method == 'POST': # this is for when the form is submitted
+        submit_form = RegisterForm(request.POST) # this is for when the form is submitted
+        if submit_form.is_valid(): # this is for when the form is valid
+            # 💡 ၁။ database ထဲကို တန်းမသိမ်းသေးဘဲ ခဏ စောင့်ခိုင်းထားမယ် (commit=False)
+            user = submit_form.save(commit=False)
+            
+            # 💡 ၂။ User ရဲ့ Password ကို Django စနစ်နဲ့ အော်တို Hash လုပ်ခိုင်းလိုက်မယ်
+            user.set_password(submit_form.cleaned_data['password'])
+            
+            # 💡 ၃။ အဆင့်အားလုံး ပြီးမှ တကယ် သိမ်းလိုက်မယ်
+            user.save() # this is for when the form is valid
+            return redirect('login') # this is for when the form is valid
+        else:
+            print(submit_form.errors) # this is for when the form is not valid
+            return render(request, 'register.html', {'form': submit_form}) # this is for when the form is not valid , request is an object that contains all the information about the incoming HTTP request, 'register.html' is the template that will be rendered, {'form': submit_form} is the context that will be passed to the template
+    context = {
+        'form': form # 'from' is the key and form is the value, this is for when the form is not submitted
+    }
+    return render(request, 'register.html', context) # this syntax is work for both get and post method, request is an object that contains all the information about the incoming HTTP request, 'register.html' is the template that will be rendered, context is the context that will be passed to the template
+ 
+# login
+def login_view(request):
+    if request.method == 'POST': 
+        username = request.POST.get('username')
+        password = request.POST.get('password')
+
+        # use django authentication system to authenticate user
+        # from django.contrib.auth import authenticate, login
+        user = authenticate(request, username=username, password=password) # authenticate is a function that checks if the user exists in the database and if the password is correct
+        if user:
+            login(request, user)
+            return redirect('/') # if the user is authenticated, redirect to home page
+        else:
+            alert_message = "Invalid username or password"
+            return render(request, 'login.html', {'alert_message': alert_message}) # if the user is not authenticated, render the login page with an alert message
+        
+
+    return render(request, 'login.html') # if the request method is GET, render the login page
+
+
+# logout
+def logout(request):
+    pass

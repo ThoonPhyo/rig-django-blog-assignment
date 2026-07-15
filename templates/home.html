@@ -56,7 +56,9 @@
             >
           </li>
 
-          <li class="nav-item ms-2">
+          <!-- User Authentication -->
+          {% if user.is_authenticated %} 
+          <li class="nav-item ms-3">
             <a
               href="{% url 'createblog' %}"
               class="btn btn-success shadow-sm rounded-3 fw-semibold px-3 d-flex align-items-center"
@@ -64,6 +66,57 @@
               <i class="bi bi-plus-square me-2"></i>Create Blog
             </a>
           </li>
+
+       
+          <li class="nav-item dropdown ms-3">
+            <a
+              class="nav-link dropdown-toggle bg-light text-dark shadow-sm rounded-3 fw-semibold px-3 border"
+              href="#"
+              id="userMenuDropdown"
+              role="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              👤 {{ user.username }}
+            </a>
+            <ul
+              class="dropdown-menu dropdown-menu-end shadow border-0 mt-2"
+              aria-labelledby="userMenuDropdown"
+            >
+              <li>
+                <a class="dropdown-item text-secondary py-2" href="/profile/"
+                  >My Profile</a
+                >
+              </li>
+              <li><hr class="dropdown-divider" /></li>
+              <li>
+                <a
+                  class="dropdown-item text-danger py-2"
+                  href="{% url 'login'  %}"
+                  >🚪 Logout</a
+                >
+              </li>
+            </ul>
+          </li>
+
+          {% else %}
+
+          <li class="nav-item ms-3">
+            <a
+              href="{% url 'login' %}"
+              class="nav-link text-secondary fw-semibold px-3"
+              >Sign In</a
+            >
+          </li>
+          <li class="nav-item ms-2">
+            <a
+              href="{% url 'register' %}"
+              class="btn btn-outline-primary shadow-sm rounded-3 fw-semibold px-3"
+              >Sign Up</a
+            >
+          </li>
+
+          {% endif %}
         </ul>
       </header>
 
